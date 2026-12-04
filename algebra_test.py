@@ -501,6 +501,7 @@ def main():
     while repeat:
         calificacion=0#to keep the grade 
         mal=0##to know if it is wrong or right
+        finalGrade=0#to display the grade in percentage
         with open("registro.txt","w") as file:#creates a file for the answers
             file.write("")#just creates the file, dont write
         opcion=get_int("Hello user, welcome to the algebra test, the objective of this test is evaluate your knowledge on this fundamental topic for engineering.\n Now please select which topic do you want to practice:  \n General test (1) \n First and second degree equations (2) \n Systems of equations (3) \n Development of binomials (4) \n Simplification of algebraic fractions (5) \n Factorization of equations (6) \n Test cases (7) \n:")
@@ -512,6 +513,8 @@ def main():
                     respUser,resp,preguntaActual=generalTest(i)#saves current question and answers
                     calificacion,mal=verificador(resp,respUser,calificacion)#saves grade and if it is right or wrong
                     almacenarPreguntas(mal,preguntaActual,respUser,resp)#saves the question if it is wrong
+                finalGrade=(calificacion/i)*100
+                print(f"Your final grade was {finalGrade}%")
                 mostrarArchivo=input("Do you want me to show you which questions you got wrong? (y/n)")#asks if it wants to show the file
                 checkYes(mostrarArchivo)
                 if mostrarArchivo=="y":
@@ -540,6 +543,8 @@ def main():
                         calificacion,mal=verificador(resp,respUser,calificacion)
                         cambio=1
                     almacenarPreguntas(mal,preguntaActual,respUser,resp)
+                finalGrade=(calificacion/cont)*100
+                print(f"Your final grade was {finalGrade}%")
                 mostrarArchivo=input("Do you want me to show you which questions you got wrong? (y/n)")
                 checkYes(mostrarArchivo)
                 if mostrarArchivo=="y":
@@ -568,6 +573,8 @@ def main():
                         calificacion,mal=verificador(resp,respUser,calificacion)
                         cambio=1
                     almacenarPreguntas(mal,preguntaActual,respUser,resp)
+                finalGrade=(calificacion/cont)*100
+                print(f"Your final grade was {finalGrade}%")
                 mostrarArchivo=input("Do you want me to show you which questions you got wrong? (y/n)")
                 checkYes(mostrarArchivo)
                 if mostrarArchivo=="y":
@@ -589,6 +596,8 @@ def main():
                     respUser,resp,preguntaActual=binomio()
                     calificacion,mal=verificador(resp,respUser,calificacion)
                     almacenarPreguntas(mal,preguntaActual,respUser,resp)
+                finalGrade=(calificacion/cont)*100
+                print(f"Your final grade was {finalGrade}%")
                 mostrarArchivo=input("Do you want me to show you which questions you got wrong? (y/n)")
                 checkYes(mostrarArchivo)
                 if mostrarArchivo=="y":
@@ -610,6 +619,8 @@ def main():
                     respUser,resp,preguntaActual=fractions()
                     calificacion,mal=verificador(resp,respUser,calificacion)
                     almacenarPreguntas(mal,preguntaActual,respUser,resp)
+                finalGrade=(calificacion/cont)*100
+                print(f"Your final grade was {finalGrade}%")
                 mostrarArchivo=input("Do you want me to show you which questions you got wrong? (y/n)")
                 checkYes(mostrarArchivo)
                 if mostrarArchivo=="y":
@@ -638,6 +649,8 @@ def main():
                         calificacion,mal=verificador(resp,respUser,calificacion)
                         cambio=1
                     almacenarPreguntas(mal,preguntaActual,respUser,resp)
+                finalGrade=(calificacion/cont)*100
+                print(f"Your final grade was {finalGrade}%")
                 mostrarArchivo=input("Do you want me to show you which questions you got wrong? (y/n)")
                 checkYes(mostrarArchivo)
                 if mostrarArchivo=="y":
